@@ -1,0 +1,117 @@
+Festività 2026
+
+AI Mode
+Tutti
+Immagini
+Video
+Notizie
+Video brevi
+Libri
+Web
+Finanza
+La directory root (o directory principale/radice) è la cartella al livello più alto nella gerarchia di un file system, da cui si diramano tutte le altre cartelle e i file.
+
+Linux Directory Structure - GeeksforGeeks
+How to Go to Root Directory in Linux
+Terminology for Directory Structures | Unix | University of ...
+What is a Root Directory? Definition + Explanation ...
+Root directory - Wikipedia
+What is the root directory? - SISTRIX
+Linux Directory Structure 1. / – Root Every single file and ...
+Puoi immaginarla come il tronco di un albero capovolto: è il punto di partenza (livello 0) da cui partono i percorsi assoluti di ogni elemento memorizzato.
+
+
+SISTRIX
+ +2
+Come varia in base al contesto
+Linux e macOS. Esiste un'unica directory root per l'intero sistema, indicata semplicemente con una barra obliqua (/), che racchiude tutti i file di sistema, i dispositivi e i dati degli utenti. (Nota: su Linux non va confusa con /root, che è la cartella personale dell'utente amministratore).
+
+
+SuperOps
+ +1
+Windows. Non esiste una singola radice globale, ma una directory root separata per ciascuna unità o partizione, indicata dalla lettera dell'unità seguita da due punti e una barra rovesciata (ad esempio C:\ per il disco principale o D:\ per una chiavetta USB).
+
+
+NinjaOne
+ +1
+Sviluppo Web. Indica la cartella principale accessibile pubblicamente su un server web (spesso chiamata public_html, www o htdocs). Contiene la home page del sito e file fondamentali per i motori di ricerca come robots.txt e sitemap.xml.
+
+Se hai bisogno di aiuto pratico, dimmi pure:
+Il sistema operativo che stai usando (Windows, macOS, Linux) o se lavori su un sito web
+L'operazione che vuoi svolgere (trovare un percorso, usare il terminale, gestire i permessi)
+Posso guidarti passo passo con i comandi esatti.
+Le risposte dell'AI potrebbero contenere errori. Scopri di più
+
+
+
+
+That paragraph gives instructions on how to compile (build) an Android app using the terminal instead of opening the full Android Studio software.
+Here is what each part means in plain terms:
+1. Where to run the command ("root directory of this repository")
+In this context, the root directory is not your computer's main hard drive (C:\ or /), but the main outer folder of the downloaded project (repository).
+It is the folder that contains the project's top-level setup files, including a file named gradlew.
+2. The command (./gradlew assembleDebug)
+./gradlew runs the Gradle Wrapper, a tool included inside the project folder that automatically downloads and runs the exact build system needed to turn raw code into a working app. (Note: On Windows Command Prompt, you usually type gradlew assembleDebug without the ./).
+assembleDebug tells the tool to compile the code into a Debug version of the app (a test version meant for developers, rather than the final version published on the Google Play Store).
+3. Finding and installing the app (./app/build/outputs/apk/debug/app-debug.apk)
+Once the command finishes running, it creates an APK file (Android Package), which is the installation file format for Android.
+The path tells you exactly which subfolders to click through inside your main project folder to find the finished app-debug.apk file.
+You can then copy that file to your Android phone (via USB cable, email, or cloud drive) and tap it to install the app.
+If you are trying to run this right now, let me know:
+Your operating system (Windows, macOS, or Linux)
+Any error messages you see when running the command
+I can give you the exact steps to get it built and installed.
+Le risposte dell'AI potrebbero contenere errori. Scopri di più
+
+
+
+
+Because you are on an Android device, you cannot run that command directly on your phone in a normal way—it is written for a desktop computer (Windows, macOS, or Linux) to turn source code into an installable app.
+Since you don't have a PC right now, here are your best options to get this app onto your phone:
+1. Check for a pre-built APK (Easiest)
+Go back to the website where you found these instructions (most likely GitHub).
+Look for a section called "Releases" (usually on the right side of the page on desktop view, or under the "Code" / menu tabs on mobile).
+Developers often upload ready-to-install .apk files there so you don't have to build anything yourself. Just download and tap to install.
+2. Build it in the cloud using GitHub Actions (No PC required)
+If there is no APK in Releases, you can use GitHub's free cloud servers to run that exact ./gradlew assembleDebug command for you.
+Create a free GitHub account, click Fork on the project's page to make your own copy, and look at the Actions tab. Many Android projects already have an automated build workflow set up—you just click "Run workflow," wait a few minutes, and download the finished APK from your phone's browser.
+3. Build it directly on Android using Termux (Advanced)
+While technically possible using a Linux terminal app like Termux (from F-Droid) alongside OpenJDK and the Android SDK command-line tools, setting it up takes several gigabytes of storage and a lot of configuration. It is usually much faster to use Option 1 or 2.
+If you share the link or name of the project/repository, I can check if there is already a ready-to-download APK available for you or guide you through building it via GitHub.
+Le risposte dell'AI potrebbero contenere errori. Scopri di più
+
+
+
+
+To build the app using your forked repository on GitHub, check the Actions tab to see if an automated build script is already included.
+Step 1: Open the Actions tab
+Go to your forked repository on GitHub (the URL should have your username in it).
+Tap the Actions tab at the top of the repository page (on mobile, you may need to tap the <> Code dropdown menu or scroll horizontally across the top bar to find Actions).
+If you see a green button that says "I understand my workflows, go ahead and enable them," tap it. (GitHub disables automated workflows on new forks by default).
+Step 2: Run the build workflow
+If workflows appear on the left/menu: Look for one named something like Android CI, Build, or Gradle. Tap it, then tap the Run workflow button (or make a small edit to any file, like adding a space to the README.md, to trigger it automatically).
+If the Actions page says "Get started with GitHub Actions": This means the developer did not include a pre-made build file, so you will need to add a quick one yourself (takes 1 minute):
+Tap set up a workflow yourself (or go back to Code -> Add file -> Create new file and name it .github/workflows/build.yml).
+Paste this exact configuration into the file:
+yaml
+name: Build Debug APK
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build with Gradle
+        run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
